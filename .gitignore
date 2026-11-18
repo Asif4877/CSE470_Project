@@ -1,0 +1,23 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Go binaries and test output
+*.exe
+*.test
+coverage.out
+
+# Logs
+*.log
+
+# User uploaded files
+backend/web/static/uploads/*
+!backend/web/static/uploads/.gitkeep
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
