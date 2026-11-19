@@ -1,36 +1,29 @@
 package main
 
 import (
-    "log"
-    "net/http"
+	"log"
 
-    "github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin"
+
+	"github.com/Asif4877/CSE470_Project/backend/internal/routes"
 )
 
 func main() {
-    router := gin.Default()
 
-    // Serve CSS and JavaScript files.
-    router.Static("/static", "./web/static")
+	router := gin.Default()
 
-    // Load the HTML template.
-    router.LoadHTMLFiles("./web/templates/pages/home.html")
+	// Load HTML templates.
+	router.LoadHTMLGlob("./web/templates/pages/*.html")
 
-    // Homepage.
-    router.GET("/", func(c *gin.Context) {
-        c.HTML(http.StatusOK, "home.html", gin.H{
-            "Title": "Recruitment Portal",
-        })
-    })
+	// Serve static files.
+	router.Static("/static", "./web/static")
 
-    // Health check.
-    router.GET("/health", func(c *gin.Context) {
-        c.JSON(http.StatusOK, gin.H{
-            "status": "success",
-        })
-    })
+	// Register application routes.
+	routes.RegisterRoutes(router)
 
-    if err := router.Run(":8080"); err != nil {
-        log.Fatal(err)
-    }
+	// Start the HTTP server.
+	if err := router.Run(":8080"); err != nil {
+		log.Fatal(err)
+	}
+
 }
