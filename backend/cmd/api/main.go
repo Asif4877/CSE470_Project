@@ -8,11 +8,15 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/Asif4877/CSE470_Project/backend/internal/config"
+	"github.com/Asif4877/CSE470_Project/backend/internal/controllers"
 	"github.com/Asif4877/CSE470_Project/backend/internal/database"
+	"github.com/Asif4877/CSE470_Project/backend/internal/repositories"
 	"github.com/Asif4877/CSE470_Project/backend/internal/routes"
+	"github.com/Asif4877/CSE470_Project/backend/internal/services"
 )
 
 func main() {
+
 	if err := run(); err != nil {
 		log.Fatal(err)
 	}
@@ -20,11 +24,14 @@ func main() {
 
 func run() error {
 
+	// 1. Load configuration.
 	cfg, err := config.Load()
+
 	if err != nil {
 		return fmt.Errorf("load configuration: %w", err)
 	}
 
+	// 2. Connect to PostgreSQL.
 	pool, err := database.NewPool(
 		context.Background(),
 		cfg.DatabaseURL,
@@ -38,13 +45,35 @@ func run() error {
 
 	log.Println("PostgreSQL connection established successfully.")
 
+	// 3. Initialize the repository.
+	jobRepository := repositories.NewJobRepository(pool)
+
+	// 4. Initialize the service.
+	jobService := services.NewJobService(jobRepository)
+
+	// 5. Initialize controllers.
+	pageController := controllers.NewPageController()
+	healthController := controllers.NewHealthController()
+	jobController := controllers.NewJobController(jobService)
+
+	// 6. Initialize Gin.
 	router := gin.Default()
 
+	// 7. Load HTML templates.
 	router.LoadHTMLGlob("./web/templates/pages/*.html")
+
+	// 8. Serve static files.
 	router.Static("/static", "./web/static")
 
-	routes.RegisterRoutes(router)
+	// 9. Register routes with dependency injection.
+	routes.RegisterRoutes(
+		router,
+		pageController,
+		healthController,
+		jobController,
+	)
 
+	// 10. Start the server.
 	address := ":" + cfg.Port
 
 	log.Printf("Starting server on %s", address)

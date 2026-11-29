@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{.Title}}</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="stylesheet" href="/static/css/jobs.css">
+
+    <script src="/static/js/jobs.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Available Job Opportunities</h1>
+        <p>Explore jobs and internships from verified companies.</p>
+    </header>
+
+    <main class="jobs-container">
+
+        <div id="jobs-message" role="status">
+            Loading job listings...
+        </div>
+
+        <section id="jobs-list" aria-live="polite">
+        </section>
+
+        <nav class="pagination" aria-label="Job listing pagination">
+
+            <button id="previous-page" disabled>
+                Previous
+            </button>
+
+            <span id="page-number">Page 1</span>
+
+            <button id="next-page" disabled>
+                Next
+            </button>
+
+        </nav>
+
+    </main>
+
+</body>
+</html>

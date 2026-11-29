@@ -19,3 +19,11 @@ func (pc *PageController) Home(c *gin.Context) {
 	})
 
 }
+
+func (pc *PageController) Jobs(c *gin.Context) {
+
+	c.HTML(http.StatusOK, "jobs.html", gin.H{
+		"Title": "Available Jobs",
+	})
+
+}
