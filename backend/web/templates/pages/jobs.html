@@ -13,7 +13,11 @@
 
     <link rel="stylesheet" href="/static/css/jobs.css">
 
+    <link rel="stylesheet" href="/static/css/theme.css">
+
     <script src="/static/js/jobs.js" defer></script>
+
+    <script src="/static/js/theme.js"></script>
 </head>
 
 <body>
@@ -44,9 +48,31 @@
                 Next
             </button>
 
+            <button id="theme-toggle" type="button">
+                Dark Mode
+            </button>
+
         </nav>
 
     </main>
+
+    <nav class="account-navigation">
+
+    <a href="/login" id="login-link">Sign In</a>
+
+    <a href="/register" id="register-link">
+        Create Account
+    </a>
+
+    <span id="auth-user" hidden></span>
+
+    <button id="logout-button" hidden>
+        Sign Out
+    </button>
+
+</nav>
+
+<script type="module" src="/static/js/auth.js"></script>
 
 </body>
 </html>

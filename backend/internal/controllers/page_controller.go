@@ -27,3 +27,19 @@ func (pc *PageController) Jobs(c *gin.Context) {
 	})
 
 }
+
+func (pc *PageController) Login(c *gin.Context) {
+
+	c.HTML(http.StatusOK, "login.html", gin.H{
+		"Title": "Sign In",
+	})
+
+}
+
+func (pc *PageController) Register(c *gin.Context) {
+
+	c.HTML(http.StatusOK, "register.html", gin.H{
+		"Title": "Create Account",
+	})
+
+}

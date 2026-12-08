@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="stylesheet" href="/static/css/theme.css">
+
+    <script type="module" src="/static/js/auth.js"></script>
+
+    <script src="/static/js/theme.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Recruitment Portal</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Sign In</a>
+            
+            <button id="theme-toggle" type="button">
+                Dark Mode
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Create Your Account</h2>
+
+        <form id="register-form">
+
+            <label for="full-name">Full Name</label>
+
+            <input
+                type="text"
+                id="full-name"
+                name="full_name"
+                autocomplete="name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="auth-message" role="status" aria-live="polite"></p>
+
+        <p>
+            Already have an account?
+            <a href="/login">Sign in</a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>

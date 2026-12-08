@@ -7,13 +7,40 @@
     <title>{{.Title}}</title>
 
     <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="stylesheet" href="/static/css/theme.css">
+
     <script src="/static/js/app.js" defer></script>
+
+    <script src="/static/js/theme.js"></script>
 </head>
 <body>
 
     <h1>Welcome to the Recruitment Portal</h1>
 
     <p id="message">Loading...</p>
+
+    <nav class="account-navigation">
+
+    <a href="/login" id="login-link">Sign In</a>
+
+    <a href="/register" id="register-link">
+        Create Account
+    </a>
+
+    <span id="auth-user" hidden></span>
+
+    <button id="logout-button" hidden>
+        Sign Out
+    </button>
+
+    <button id="theme-toggle" type="button">
+        Dark Mode
+    </button>
+
+</nav>
+
+<script type="module" src="/static/js/auth.js"></script>
 
 </body>
 </html>

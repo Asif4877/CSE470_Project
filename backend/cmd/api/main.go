@@ -10,6 +10,7 @@ import (
 	"github.com/Asif4877/CSE470_Project/backend/internal/config"
 	"github.com/Asif4877/CSE470_Project/backend/internal/controllers"
 	"github.com/Asif4877/CSE470_Project/backend/internal/database"
+	"github.com/Asif4877/CSE470_Project/backend/internal/middleware"
 	"github.com/Asif4877/CSE470_Project/backend/internal/repositories"
 	"github.com/Asif4877/CSE470_Project/backend/internal/routes"
 	"github.com/Asif4877/CSE470_Project/backend/internal/services"
@@ -31,7 +32,7 @@ func run() error {
 		return fmt.Errorf("load configuration: %w", err)
 	}
 
-	// 2. Connect to PostgreSQL.
+	// 2. Establish PostgreSQL connection.
 	pool, err := database.NewPool(
 		context.Background(),
 		cfg.DatabaseURL,
@@ -45,16 +46,32 @@ func run() error {
 
 	log.Println("PostgreSQL connection established successfully.")
 
-	// 3. Initialize the repository.
+	// 3. Initialize job repository and service.
 	jobRepository := repositories.NewJobRepository(pool)
 
-	// 4. Initialize the service.
 	jobService := services.NewJobService(jobRepository)
 
-	// 5. Initialize controllers.
+	// 4. Initialize controllers.
 	pageController := controllers.NewPageController()
+
 	healthController := controllers.NewHealthController()
+
 	jobController := controllers.NewJobController(jobService)
+
+	authController := controllers.NewAuthController()
+
+	publicConfigController :=
+		controllers.NewPublicConfigController(
+			cfg.SupabaseURL,
+			cfg.SupabasePublishableKey,
+		)
+
+	// 5. Initialize authentication middleware.
+	authenticator := middleware.NewAuthenticator(
+		cfg.SupabaseURL,
+		cfg.SupabasePublishableKey,
+		pool,
+	)
 
 	// 6. Initialize Gin.
 	router := gin.Default()
@@ -62,18 +79,21 @@ func run() error {
 	// 7. Load HTML templates.
 	router.LoadHTMLGlob("./web/templates/pages/*.html")
 
-	// 8. Serve static files.
+	// 8. Serve static assets.
 	router.Static("/static", "./web/static")
 
-	// 9. Register routes with dependency injection.
+	// 9. Register routes.
 	routes.RegisterRoutes(
 		router,
 		pageController,
 		healthController,
 		jobController,
+		authController,
+		publicConfigController,
+		authenticator,
 	)
 
-	// 10. Start the server.
+	// 10. Start the application.
 	address := ":" + cfg.Port
 
 	log.Printf("Starting server on %s", address)

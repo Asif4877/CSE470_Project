@@ -1,0 +1,65 @@
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --page-bg: #f4f6fa;
+    --surface: #ffffff;
+    --text: #182230;
+    --muted: #596579;
+    --border: #dbe1ea;
+    --primary: #2563eb;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-bg: #111827;
+    --surface: #1f2937;
+    --text: #f3f4f6;
+    --muted: #b0bac9;
+    --border: #374151;
+    --primary: #60a5fa;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text);
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+h1, h2, h3, p, label {
+    color: var(--text);
+}
+
+a {
+    color: var(--primary);
+}
+
+input, textarea, select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+button {
+    cursor: pointer;
+}
+
+.job-card {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.account-navigation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#theme-toggle {
+    padding: 8px 12px;
+}
