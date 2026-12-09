@@ -43,8 +43,8 @@ func RegisterRoutes(
 	candidateAPI := api.Group("/candidate")
 
 	candidateAPI.Use(
-    	authenticator.RequireAuthentication(),
-    	middleware.RequireRole("candidate"),
+		authenticator.RequireAuthentication(),
+		middleware.RequireRole("candidate"),
 	)
 
 	candidateAPI.GET("/me", authController.Me)
