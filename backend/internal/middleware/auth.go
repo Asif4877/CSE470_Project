@@ -217,6 +217,7 @@ func (a *Authenticator) RequireAuthentication() gin.HandlerFunc {
 		c.Set(contextUserEmail, user.Email)
 		c.Set(contextUserRoles, roles)
 		c.Set(contextAccountStatus, accountStatus)
+		c.Set("authAccessToken", token)
 
 		c.Next()
 	}

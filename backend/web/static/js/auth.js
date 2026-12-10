@@ -1,6 +1,8 @@
 import { createClient } from
     "https://esm.sh/@supabase/supabase-js@2";
 
+const DEFAULT_AUTH_REDIRECT = "/candidate/profile";
+
 const configResponse = await fetch("/api/v1/public-config");
 
 if (!configResponse.ok) {
@@ -27,7 +29,6 @@ const logoutButton = document.getElementById("logout-button");
 const authMessage = document.getElementById("auth-message");
 
 function showMessage(message, isError = false) {
-
     if (!authMessage) {
         return;
     }
@@ -37,7 +38,6 @@ function showMessage(message, isError = false) {
 }
 
 function updateNavigation(session) {
-
     const loginLink = document.getElementById("login-link");
     const registerLink = document.getElementById("register-link");
     const logoutControl = document.getElementById("logout-button");
@@ -64,7 +64,6 @@ function updateNavigation(session) {
 }
 
 async function verifyBackendSession(session) {
-
     const response = await fetch("/api/v1/me", {
         headers: {
             Authorization: `Bearer ${session.access_token}`
@@ -82,12 +81,9 @@ async function verifyBackendSession(session) {
     return result;
 }
 
-
 // Registration
 if (registerForm) {
-
     registerForm.addEventListener("submit", async (event) => {
-
         event.preventDefault();
 
         const fullName = document
@@ -112,10 +108,8 @@ if (registerForm) {
         showMessage("Creating your account...");
 
         const { data, error } = await supabase.auth.signUp({
-
             email,
             password,
-
             options: {
                 data: {
                     full_name: fullName
@@ -124,7 +118,6 @@ if (registerForm) {
                 emailRedirectTo:
                     `${window.location.origin}/login`
             }
-
         });
 
         if (error) {
@@ -133,36 +126,25 @@ if (registerForm) {
         }
 
         if (data.session) {
-
             try {
                 await verifyBackendSession(data.session);
 
-                window.location.assign("/jobs");
+                window.location.assign(DEFAULT_AUTH_REDIRECT);
 
             } catch (error) {
-
                 showMessage(error.message, true);
-
             }
-
         } else {
-
             showMessage(
                 "Account created. Please check your email to confirm your account."
             );
-
         }
-
     });
-
 }
-
 
 // Login
 if (loginForm) {
-
     loginForm.addEventListener("submit", async (event) => {
-
         event.preventDefault();
 
         const email = document
@@ -188,29 +170,21 @@ if (loginForm) {
         }
 
         try {
-
             await verifyBackendSession(data.session);
 
-            window.location.assign("/jobs");
+            window.location.assign(DEFAULT_AUTH_REDIRECT);
 
         } catch (error) {
-
             await supabase.auth.signOut({ scope: "local" });
 
             showMessage(error.message, true);
-
         }
-
     });
-
 }
-
 
 // Logout
 if (logoutButton) {
-
     logoutButton.addEventListener("click", async () => {
-
         showMessage("Signing out...");
 
         const { error } = await supabase.auth.signOut({
@@ -223,11 +197,8 @@ if (logoutButton) {
         }
 
         window.location.assign("/login");
-
     });
-
 }
-
 
 // Restore the existing session when a page loads.
 const {

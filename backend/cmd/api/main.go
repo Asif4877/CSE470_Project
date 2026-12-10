@@ -14,20 +14,18 @@ import (
 	"github.com/Asif4877/CSE470_Project/backend/internal/repositories"
 	"github.com/Asif4877/CSE470_Project/backend/internal/routes"
 	"github.com/Asif4877/CSE470_Project/backend/internal/services"
+	"github.com/Asif4877/CSE470_Project/backend/internal/storage"
 )
 
 func main() {
-
 	if err := run(); err != nil {
 		log.Fatal(err)
 	}
 }
 
 func run() error {
-
 	// 1. Load configuration.
 	cfg, err := config.Load()
-
 	if err != nil {
 		return fmt.Errorf("load configuration: %w", err)
 	}
@@ -37,26 +35,38 @@ func run() error {
 		context.Background(),
 		cfg.DatabaseURL,
 	)
-
 	if err != nil {
 		return fmt.Errorf("initialize database: %w", err)
 	}
-
 	defer pool.Close()
 
 	log.Println("PostgreSQL connection established successfully.")
 
-	// 3. Initialize job repository and service.
+	// 3. Initialize Job repository and service.
 	jobRepository := repositories.NewJobRepository(pool)
-
 	jobService := services.NewJobService(jobRepository)
 
-	// 4. Initialize controllers.
+	// 4. Initialize Candidate repository, Storage and service.
+	candidateRepository := repositories.NewCandidateRepository(pool)
+
+	candidateStorage := storage.NewSupabaseStorage(
+		cfg.SupabaseURL,
+		cfg.SupabasePublishableKey,
+	)
+
+	candidateService := services.NewCandidateService(
+		candidateRepository,
+		candidateStorage,
+	)
+
+	// 5. Initialize controllers.
 	pageController := controllers.NewPageController()
-
 	healthController := controllers.NewHealthController()
-
 	jobController := controllers.NewJobController(jobService)
+
+	candidateController := controllers.NewCandidateController(
+		candidateService,
+	)
 
 	authController := controllers.NewAuthController()
 
@@ -66,36 +76,36 @@ func run() error {
 			cfg.SupabasePublishableKey,
 		)
 
-	// 5. Initialize authentication middleware.
+	// 6. Initialize authentication middleware.
 	authenticator := middleware.NewAuthenticator(
 		cfg.SupabaseURL,
 		cfg.SupabasePublishableKey,
 		pool,
 	)
 
-	// 6. Initialize Gin.
+	// 7. Initialize Gin.
 	router := gin.Default()
 
-	// 7. Load HTML templates.
+	// 8. Load HTML templates.
 	router.LoadHTMLGlob("./web/templates/pages/*.html")
 
-	// 8. Serve static assets.
+	// 9. Serve static assets.
 	router.Static("/static", "./web/static")
 
-	// 9. Register routes.
+	// 10. Register routes.
 	routes.RegisterRoutes(
 		router,
 		pageController,
 		healthController,
 		jobController,
+		candidateController,
 		authController,
 		publicConfigController,
 		authenticator,
 	)
 
-	// 10. Start the application.
+	// 11. Start the application.
 	address := ":" + cfg.Port
-
 	log.Printf("Starting server on %s", address)
 
 	if err := router.Run(address); err != nil {

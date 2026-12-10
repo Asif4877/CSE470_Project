@@ -13,33 +13,32 @@ func NewPageController() *PageController {
 }
 
 func (pc *PageController) Home(c *gin.Context) {
-
 	c.HTML(http.StatusOK, "home.html", gin.H{
 		"Title": "Recruitment Portal",
 	})
-
 }
 
 func (pc *PageController) Jobs(c *gin.Context) {
-
 	c.HTML(http.StatusOK, "jobs.html", gin.H{
 		"Title": "Available Jobs",
 	})
-
 }
 
 func (pc *PageController) Login(c *gin.Context) {
-
 	c.HTML(http.StatusOK, "login.html", gin.H{
 		"Title": "Sign In",
 	})
-
 }
 
 func (pc *PageController) Register(c *gin.Context) {
-
 	c.HTML(http.StatusOK, "register.html", gin.H{
 		"Title": "Create Account",
 	})
+}
 
+// CandidateProfile renders the candidate profile page.
+func (pc *PageController) CandidateProfile(c *gin.Context) {
+	c.HTML(http.StatusOK, "candidate-profile.html", gin.H{
+		"Title": "Candidate Profile",
+	})
 }

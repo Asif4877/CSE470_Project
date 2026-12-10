@@ -12,6 +12,7 @@ func RegisterRoutes(
 	pageController *controllers.PageController,
 	healthController *controllers.HealthController,
 	jobController *controllers.JobController,
+	candidateController *controllers.CandidateController,
 	authController *controllers.AuthController,
 	publicConfigController *controllers.PublicConfigController,
 	authenticator *middleware.Authenticator,
@@ -22,6 +23,7 @@ func RegisterRoutes(
 	router.GET("/jobs", pageController.Jobs)
 	router.GET("/login", pageController.Login)
 	router.GET("/register", pageController.Register)
+	router.GET("/candidate/profile", pageController.CandidateProfile)
 
 	// Health check.
 	router.GET("/health", healthController.Check)
@@ -32,14 +34,18 @@ func RegisterRoutes(
 	api.GET("/jobs", jobController.ListJobs)
 	api.GET("/public-config", publicConfigController.Get)
 
-	// Protected routes.
+	// Public reference data for candidate forms.
+	api.GET("/departments", candidateController.ListDepartments)
+	api.GET("/skills", candidateController.ListSkills)
+
+	// General protected route.
 	api.GET(
 		"/me",
 		authenticator.RequireAuthentication(),
 		authController.Me,
 	)
 
-	//candidate protected routes
+	// Protected Candidate API.
 	candidateAPI := api.Group("/candidate")
 
 	candidateAPI.Use(
@@ -48,4 +54,39 @@ func RegisterRoutes(
 	)
 
 	candidateAPI.GET("/me", authController.Me)
+
+	// Candidate profile.
+	candidateAPI.GET("/profile", candidateController.GetProfile)
+	candidateAPI.PUT("/profile", candidateController.UpdateProfile)
+
+	// Education.
+	candidateAPI.GET("/education", candidateController.ListEducation)
+	candidateAPI.POST("/education", candidateController.CreateEducation)
+	candidateAPI.PUT("/education/:id", candidateController.UpdateEducation)
+	candidateAPI.DELETE("/education/:id", candidateController.DeleteEducation)
+
+	// Experience.
+	candidateAPI.GET("/experience", candidateController.ListExperience)
+	candidateAPI.POST("/experience", candidateController.CreateExperience)
+	candidateAPI.PUT("/experience/:id", candidateController.UpdateExperience)
+	candidateAPI.DELETE("/experience/:id", candidateController.DeleteExperience)
+
+	// Skills.
+	candidateAPI.GET("/skills", candidateController.ListCandidateSkills)
+	candidateAPI.POST("/skills", candidateController.AddCandidateSkill)
+	candidateAPI.DELETE("/skills/:skillID", candidateController.DeleteCandidateSkill)
+
+	// Portfolio links.
+	candidateAPI.GET("/portfolio", candidateController.ListPortfolioLinks)
+	candidateAPI.POST("/portfolio", candidateController.CreatePortfolioLink)
+	candidateAPI.PUT("/portfolio/:id", candidateController.UpdatePortfolioLink)
+	candidateAPI.DELETE("/portfolio/:id", candidateController.DeletePortfolioLink)
+
+	// Résumés.
+	candidateAPI.GET("/resumes", candidateController.ListResumes)
+	candidateAPI.POST("/resumes", candidateController.UploadResume)
+	candidateAPI.POST("/resumes/:id/replace", candidateController.ReplaceResume)
+	candidateAPI.POST("/resumes/:id/default", candidateController.SetDefaultResume)
+	candidateAPI.GET("/resumes/:id/download", candidateController.GetResumeDownloadURL)
+	candidateAPI.DELETE("/resumes/:id", candidateController.DeleteResume)
 }
