@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,68 +12,311 @@
 
     <link rel="stylesheet" href="/static/css/style.css">
 
-    <link rel="stylesheet" href="/static/css/jobs.css">
+    <link rel="stylesheet"
+          href="/static/css/jobs.css?v=milestone9-part2">
 
     <link rel="stylesheet" href="/static/css/theme.css">
 
-    <script src="/static/js/jobs.js" defer></script>
-
     <script src="/static/js/theme.js"></script>
+
+    <script src="/static/js/jobs.js?v=milestone9-part2"
+            defer></script>
 </head>
 
 <body>
 
-    <header>
-        <h1>Available Job Opportunities</h1>
-        <p>Explore jobs and internships from verified companies.</p>
+    <header class="jobs-header">
+
+        <div>
+            <h1>Available Job Opportunities</h1>
+
+            <p>
+                Explore jobs and internships from verified companies.
+            </p>
+        </div>
+
+        <button id="theme-toggle" type="button">
+            Dark Mode
+        </button>
+
     </header>
+
 
     <main class="jobs-container">
 
-        <div id="jobs-message" role="status">
-            Loading job listings...
-        </div>
+        <!-- ================================================= -->
+        <!-- JOB NAVIGATION -->
+        <!-- ================================================= -->
 
-        <section id="jobs-list" aria-live="polite">
+        <nav class="jobs-navigation"
+             aria-label="Job listing navigation">
+
+            <button
+                id="browse-jobs-button"
+                class="view-button active"
+                type="button"
+                aria-pressed="true">
+
+                Browse Jobs
+
+            </button>
+
+            <button
+                id="saved-jobs-button"
+                class="view-button"
+                type="button"
+                aria-pressed="false">
+
+                Saved Jobs
+
+            </button>
+
+        </nav>
+
+
+        <!-- ================================================= -->
+        <!-- SEARCH AND FILTERS -->
+        <!-- ================================================= -->
+
+        <section id="job-search-panel"
+                 class="job-search-panel">
+
+            <h2>Find Opportunities</h2>
+
+            <form id="job-search-form">
+
+                <div class="search-field">
+
+                    <label for="keyword-filter">
+                        Keywords
+                    </label>
+
+                    <input
+                        type="search"
+                        id="keyword-filter"
+                        name="keyword"
+                        maxlength="100"
+                        placeholder="e.g. Go Developer, Software Engineer">
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label for="location-filter">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location-filter"
+                        name="location"
+                        maxlength="120"
+                        placeholder="e.g. Dhaka, Bangladesh">
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label for="employment-filter">
+                        Employment Type
+                    </label>
+
+                    <select
+                        id="employment-filter"
+                        name="employment_type">
+
+                        <option value="">
+                            All employment types
+                        </option>
+
+                        <option value="internship">
+                            Internship
+                        </option>
+
+                        <option value="full_time">
+                            Full Time
+                        </option>
+
+                        <option value="part_time">
+                            Part Time
+                        </option>
+
+                        <option value="contract">
+                            Contract
+                        </option>
+
+                        <option value="temporary">
+                            Temporary
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label for="skill-filter">
+                        Required Skill
+                    </label>
+
+                    <select
+                        id="skill-filter"
+                        name="skill_id">
+
+                        <option value="">
+                            Any required skill
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label for="deadline-from">
+                        Deadline From
+                    </label>
+
+                    <input
+                        type="date"
+                        id="deadline-from"
+                        name="deadline_from">
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label for="deadline-to">
+                        Deadline To
+                    </label>
+
+                    <input
+                        type="date"
+                        id="deadline-to"
+                        name="deadline_to">
+
+                </div>
+
+
+                <div class="search-actions">
+
+                    <button
+                        type="submit"
+                        id="search-jobs-button">
+
+                        Search Jobs
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear-filters-button"
+                        class="secondary-button">
+
+                        Clear Filters
+
+                    </button>
+
+                </div>
+
+            </form>
+
         </section>
 
-        <nav class="pagination" aria-label="Job listing pagination">
 
-            <button id="previous-page" disabled>
+        <!-- ================================================= -->
+        <!-- STATUS MESSAGE -->
+        <!-- ================================================= -->
+
+        <div id="jobs-message"
+             class="jobs-message"
+             role="status"
+             aria-live="polite">
+
+            Loading job listings...
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- JOB CARDS -->
+        <!-- ================================================= -->
+
+        <section id="jobs-list"
+                 class="jobs-list"
+                 aria-label="Job listings">
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- PAGINATION -->
+        <!-- ================================================= -->
+
+        <nav id="pagination"
+             class="pagination"
+             aria-label="Job listing pagination">
+
+            <button
+                id="previous-page"
+                type="button"
+                disabled>
+
                 Previous
+
             </button>
 
-            <span id="page-number">Page 1</span>
+            <span id="page-number">
+                Page 1
+            </span>
 
-            <button id="next-page" disabled>
+            <button
+                id="next-page"
+                type="button"
+                disabled>
+
                 Next
-            </button>
 
-            <button id="theme-toggle" type="button">
-                Dark Mode
             </button>
 
         </nav>
 
     </main>
 
+
+    <!-- ===================================================== -->
+    <!-- ACCOUNT NAVIGATION -->
+    <!-- ===================================================== -->
+
     <nav class="account-navigation">
 
-    <a href="/login" id="login-link">Sign In</a>
+        <a href="/login" id="login-link">
+            Sign In
+        </a>
 
-    <a href="/register" id="register-link">
-        Create Account
-    </a>
+        <a href="/register" id="register-link">
+            Create Account
+        </a>
 
-    <span id="auth-user" hidden></span>
+        <span id="auth-user" hidden></span>
 
-    <button id="logout-button" hidden>
-        Sign Out
-    </button>
+        <button id="logout-button" hidden>
+            Sign Out
+        </button>
 
-</nav>
+    </nav>
 
-<script type="module" src="/static/js/auth.js"></script>
+
+    <!-- Existing authentication implementation -->
+
+    <script type="module"
+            src="/static/js/auth.js"></script>
 
 </body>
+
 </html>

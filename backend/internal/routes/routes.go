@@ -55,6 +55,22 @@ func RegisterRoutes(
 
 	candidateAPI.GET("/me", authController.Me)
 
+	// Saved jobs.
+	candidateAPI.GET(
+		"/saved-jobs",
+		jobController.ListSavedJobs,
+	)
+
+	candidateAPI.POST(
+		"/saved-jobs/:jobID",
+		jobController.SaveJob,
+	)
+
+	candidateAPI.DELETE(
+		"/saved-jobs/:jobID",
+		jobController.UnsaveJob,
+	)
+
 	// Candidate profile.
 	candidateAPI.GET("/profile", candidateController.GetProfile)
 	candidateAPI.PUT("/profile", candidateController.UpdateProfile)
