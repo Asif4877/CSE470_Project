@@ -547,6 +547,7 @@ async function loadJobs(page = 1) {
 // CREATE JOB CARD
 // ============================================================
 
+
 function createJobCard(job, savedView = false) {
 
     const card = document.createElement("article");
@@ -592,9 +593,8 @@ function createJobCard(job, savedView = false) {
     employment.className = "job-details";
 
     employment.textContent =
-        `Employment: ${(
-            job.employment_type || ""
-        ).replaceAll("_", " ")}`;
+        `Employment: ${(job.employment_type || "")
+            .replaceAll("_", " ")}`;
 
 
     // Workplace type.
@@ -681,33 +681,62 @@ function createJobCard(job, savedView = false) {
     }
 
 
-    // Bookmark button.
+    // Action buttons.
 
-    const actionButton = document.createElement("button");
+    const actions = document.createElement("div");
 
-    actionButton.type = "button";
+    actions.className = "job-card-actions";
 
-    actionButton.className = "save-job-button";
 
-    actionButton.dataset.jobId = job.id;
+    // Save / unsave button.
+
+    const saveButton = document.createElement("button");
+
+    saveButton.type = "button";
+
+    saveButton.className = "save-job-button";
+
+    saveButton.dataset.jobId = job.id;
 
     if (savedView) {
 
-        actionButton.dataset.action = "unsave";
+        saveButton.dataset.action = "unsave";
 
-        actionButton.textContent = "Remove from Saved Jobs";
+        saveButton.textContent = "Remove from Saved Jobs";
 
     } else if (savedJobIDs.has(job.id)) {
 
-        actionButton.dataset.action = "unsave";
+        saveButton.dataset.action = "unsave";
 
-        actionButton.textContent = "Remove Saved Job";
+        saveButton.textContent = "Remove Saved Job";
 
     } else {
 
-        actionButton.dataset.action = "save";
+        saveButton.dataset.action = "save";
 
-        actionButton.textContent = "Save Job";
+        saveButton.textContent = "Save Job";
+
+    }
+
+    actions.appendChild(saveButton);
+
+
+    // Apply button.
+    // Saved-job cards do not display Apply Now.
+
+    if (!savedView) {
+
+        const applyButton = document.createElement("button");
+
+        applyButton.type = "button";
+
+        applyButton.className = "apply-job-button";
+
+        applyButton.dataset.applyJobId = job.id;
+
+        applyButton.textContent = "Apply Now";
+
+        actions.appendChild(applyButton);
 
     }
 
@@ -724,12 +753,13 @@ function createJobCard(job, savedView = false) {
         deadline,
         skills,
         description,
-        actionButton
+        actions
     );
 
     return card;
 
 }
+
 
 
 // ============================================================

@@ -59,6 +59,15 @@ func run() error {
 		candidateStorage,
 	)
 
+	// Application repository.
+	applicationRepository := repositories.NewApplicationRepository(pool)
+
+	// Application service.
+	applicationService := services.NewApplicationService(applicationRepository)
+
+	// Application controller.
+	applicationController := controllers.NewApplicationController(applicationService)
+
 	// 5. Initialize controllers.
 	pageController := controllers.NewPageController()
 	healthController := controllers.NewHealthController()
@@ -98,6 +107,7 @@ func run() error {
 		pageController,
 		healthController,
 		jobController,
+		applicationController,
 		candidateController,
 		authController,
 		publicConfigController,

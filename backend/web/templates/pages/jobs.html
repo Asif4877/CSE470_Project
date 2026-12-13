@@ -21,6 +21,10 @@
 
     <script src="/static/js/jobs.js?v=milestone9-part2"
             defer></script>
+
+    <script src="/static/js/application.js?v=milestone10-part2"
+        defer></script>
+        
 </head>
 
 <body>
@@ -285,6 +289,162 @@
             </button>
 
         </nav>
+
+
+        <!-- ========================================================= -->
+        <!-- APPLICATION DIALOG -->
+        <!-- ========================================================= -->
+
+        <dialog id="application-dialog"
+                class="application-dialog"
+                aria-labelledby="application-dialog-title">
+
+            <div class="application-dialog-header">
+
+                <div>
+                    <h2 id="application-dialog-title">
+                        Apply for Job
+                    </h2>
+
+                    <p id="application-job-company"
+                    class="application-company">
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-application-dialog"
+                    class="dialog-close-button"
+                    aria-label="Close application form">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <div id="application-message"
+                class="application-message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+
+            <form id="application-form">
+
+                <input
+                    type="hidden"
+                    id="application-job-id">
+
+
+                <!-- Selected résumé -->
+
+                <section class="application-section">
+
+                    <h3>Select Your Résumé</h3>
+
+                    <p class="form-description">
+                        Choose an active PDF résumé from your candidate profile.
+                    </p>
+
+                    <label for="application-resume">
+                        Résumé <span class="required-marker">*</span>
+                    </label>
+
+                    <select
+                        id="application-resume"
+                        name="resume_id"
+                        required>
+
+                        <option value="">
+                            Loading your résumés...
+                        </option>
+
+                    </select>
+
+                    <a href="/candidate/profile"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                        Manage your résumés
+
+                    </a>
+
+                </section>
+
+
+                <!-- Screening questions -->
+
+                <section class="application-section">
+
+                    <h3>Screening Questions</h3>
+
+                    <p class="form-description">
+                        Answer the questions provided by the recruiter.
+                    </p>
+
+                    <div id="application-questions">
+
+                        <p>Loading screening questions...</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Cover letter -->
+
+                <section class="application-section">
+
+                    <h3>Cover Letter</h3>
+
+                    <p class="form-description">
+                        Optionally introduce yourself and explain why you
+                        are interested in this position.
+                    </p>
+
+                    <label for="application-cover-letter">
+                        Your Cover Letter
+                    </label>
+
+                    <textarea
+                        id="application-cover-letter"
+                        name="cover_letter"
+                        rows="6"
+                        maxlength="10000"
+                        placeholder="Write your cover letter here...">
+                    </textarea>
+
+                </section>
+
+
+                <!-- Submission -->
+
+                <div class="application-form-actions">
+
+                    <button
+                        type="button"
+                        id="cancel-application">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="submit-application">
+
+                        Submit Application
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
 
     </main>
 

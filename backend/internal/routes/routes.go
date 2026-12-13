@@ -12,6 +12,7 @@ func RegisterRoutes(
 	pageController *controllers.PageController,
 	healthController *controllers.HealthController,
 	jobController *controllers.JobController,
+	applicationController *controllers.ApplicationController,
 	candidateController *controllers.CandidateController,
 	authController *controllers.AuthController,
 	publicConfigController *controllers.PublicConfigController,
@@ -32,6 +33,12 @@ func RegisterRoutes(
 	api := router.Group("/api/v1")
 
 	api.GET("/jobs", jobController.ListJobs)
+
+	api.GET(
+		"/jobs/:jobID/screening-questions",
+		applicationController.GetScreeningQuestions,
+	)
+
 	api.GET("/public-config", publicConfigController.Get)
 
 	// Public reference data for candidate forms.
@@ -54,6 +61,12 @@ func RegisterRoutes(
 	)
 
 	candidateAPI.GET("/me", authController.Me)
+
+	// Applications.
+	candidateAPI.POST(
+		"/jobs/:jobID/applications",
+		applicationController.SubmitApplication,
+	)
 
 	// Saved jobs.
 	candidateAPI.GET(
