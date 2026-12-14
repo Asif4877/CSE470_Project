@@ -11,6 +11,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/jackc/pgx/v5/pgtype"
+
 	"github.com/Asif4877/CSE470_Project/backend/internal/models"
 )
 
@@ -462,4 +464,175 @@ func (r *ApplicationRepository) SubmitApplication(
 	}
 
 	return result, nil
+}
+
+// ------------------------------------------------------------
+// LIST THE AUTHENTICATED CANDIDATE'S APPLICATIONS
+// ------------------------------------------------------------
+
+func (r *ApplicationRepository) ListCandidateApplications(
+	ctx context.Context,
+	candidateID string,
+) ([]models.CandidateApplicationTrackerItem, error) {
+
+	// candidateID comes from the verified Supabase identity in Gin context.
+	// Filtering here ensures that this repository only returns applications
+	// belonging to that candidate.
+
+	const query = `
+		SELECT
+			a.id::text,
+			a.job_id::text,
+			j.title,
+			c.name,
+			COALESCE(j.city, ''),
+			COALESCE(j.country, ''),
+			j.employment_type::text,
+			j.workplace_type::text,
+			a.status::text,
+			a.submitted_at,
+			a.updated_at,
+			h.id::text,
+			h.previous_status::text,
+			h.new_status::text,
+			h.change_source::text,
+			h.changed_at
+
+		FROM public.applications AS a
+
+		INNER JOIN public.jobs AS j
+			ON j.id = a.job_id
+
+		INNER JOIN public.companies AS c
+			ON c.id = j.company_id
+
+		LEFT JOIN public.application_status_history AS h
+			ON h.application_id = a.id
+
+		WHERE a.candidate_id = $1
+
+		ORDER BY
+			a.submitted_at DESC,
+			h.changed_at ASC NULLS LAST,
+			h.id ASC NULLS LAST;
+	`
+
+	rows, err := r.pool.Query(
+		ctx,
+		query,
+		candidateID,
+	)
+
+	if err != nil {
+		return nil, fmt.Errorf(
+			"query candidate applications: %w",
+			err,
+		)
+	}
+
+	defer rows.Close()
+
+	applications := make(
+		[]models.CandidateApplicationTrackerItem,
+		0,
+	)
+
+	// An application can produce multiple rows because of the LEFT JOIN
+	// with application_status_history.
+	//
+	// We use this map to group the history rows under their application.
+
+	applicationIndexes := make(map[string]int)
+
+	for rows.Next() {
+
+		var application models.CandidateApplicationTrackerItem
+
+		// These fields may be NULL when an application has no history rows.
+		var historyID pgtype.Text
+		var previousStatus pgtype.Text
+		var newStatus pgtype.Text
+		var changeSource pgtype.Text
+		var changedAt pgtype.Timestamptz
+
+		err := rows.Scan(
+			&application.ID,
+			&application.JobID,
+			&application.JobTitle,
+			&application.CompanyName,
+			&application.City,
+			&application.Country,
+			&application.EmploymentType,
+			&application.WorkplaceType,
+			&application.Status,
+			&application.SubmittedAt,
+			&application.UpdatedAt,
+			&historyID,
+			&previousStatus,
+			&newStatus,
+			&changeSource,
+			&changedAt,
+		)
+
+		if err != nil {
+			return nil, fmt.Errorf(
+				"scan candidate application: %w",
+				err,
+			)
+		}
+
+		// Determine whether this application has already been added.
+		index, exists := applicationIndexes[application.ID]
+
+		if !exists {
+
+			application.History = make(
+				[]models.ApplicationStatusHistoryItem,
+				0,
+			)
+
+			applications = append(
+				applications,
+				application,
+			)
+
+			index = len(applications) - 1
+
+			applicationIndexes[application.ID] = index
+		}
+
+		// A LEFT JOIN produces NULL history fields when no history record
+		// exists. Do not manufacture a timeline event in that situation.
+
+		if historyID.Valid {
+
+			event := models.ApplicationStatusHistoryItem{
+				ID:           historyID.String,
+				NewStatus:    newStatus.String,
+				ChangeSource: changeSource.String,
+				ChangedAt:    changedAt.Time,
+			}
+
+			if previousStatus.Valid {
+
+				value := previousStatus.String
+
+				event.PreviousStatus = &value
+			}
+
+			applications[index].History = append(
+				applications[index].History,
+				event,
+			)
+		}
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf(
+			"iterate candidate applications: %w",
+			err,
+		)
+	}
+
+	return applications, nil
 }

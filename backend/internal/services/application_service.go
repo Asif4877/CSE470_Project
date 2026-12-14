@@ -60,6 +60,21 @@ type applicationRepository interface {
 	) (models.ApplicationSubmissionResult, error)
 }
 
+// applicationTrackerRepository handles candidate application retrieval.
+//
+// It is separate from applicationRepository so that existing application
+// submission test doubles do not need to implement the tracker operation.
+type applicationTrackerRepository interface {
+	ListCandidateApplications(
+		ctx context.Context,
+		candidateID string,
+	) ([]models.CandidateApplicationTrackerItem, error)
+}
+
+var ErrApplicationTrackerUnavailable = errors.New(
+	"application tracker repository is unavailable",
+)
+
 // ------------------------------------------------------------
 // SERVICE
 // ------------------------------------------------------------
@@ -475,4 +490,49 @@ func containsOption(
 	}
 
 	return false
+}
+
+// ------------------------------------------------------------
+// LIST CANDIDATE APPLICATIONS AND STATUS HISTORY
+// ------------------------------------------------------------
+
+func (s *ApplicationService) ListCandidateApplications(
+	ctx context.Context,
+	candidateID string,
+) ([]models.CandidateApplicationTrackerItem, error) {
+
+	// Validate the candidate identifier before querying the database.
+
+	if !validateUUID(candidateID) {
+		return nil, ErrInvalidApplicationID
+	}
+
+	// The tracker functionality is implemented by the actual
+	// ApplicationRepository.
+
+	repository, ok := s.repository.(applicationTrackerRepository)
+
+	if !ok {
+		return nil, ErrApplicationTrackerUnavailable
+	}
+
+	applications, err := repository.ListCandidateApplications(
+		ctx,
+		candidateID,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	// Return an empty JSON array instead of null when there are no applications.
+
+	if applications == nil {
+		applications = make(
+			[]models.CandidateApplicationTrackerItem,
+			0,
+		)
+	}
+
+	return applications, nil
 }

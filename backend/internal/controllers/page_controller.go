@@ -42,3 +42,11 @@ func (pc *PageController) CandidateProfile(c *gin.Context) {
 		"Title": "Candidate Profile",
 	})
 }
+
+// CandidateApplications renders the candidate's application tracker page.
+func (pc *PageController) CandidateApplications(c *gin.Context) {
+
+	c.HTML(http.StatusOK, "application-tracker.html", gin.H{
+		"Title": "My Applications",
+	})
+}

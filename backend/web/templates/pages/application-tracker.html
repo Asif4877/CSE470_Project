@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ .Title }}</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/candidate-profile.css">
+    <link rel="stylesheet" href="/static/css/application-tracker.css?v=milestone11">
+
+    <script src="/static/js/theme.js" defer></script>
+    <script src="/static/js/application-tracker.js?v=milestone11" defer></script>
+</head>
+
+<body>
+
+<header class="profile-header">
+
+    <div class="header-inner">
+
+        <a href="/" class="brand">
+            Recruitment Portal
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/jobs">
+                Jobs
+            </a>
+
+            <a href="/candidate/profile">
+                My Profile
+            </a>
+
+            <a
+                href="/candidate/applications"
+                class="active"
+                aria-current="page">
+
+                My Applications
+
+            </a>
+
+        </nav>
+
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Toggle color theme">
+
+            Theme
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="candidate-container tracker-container">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <p class="eyebrow">
+            CANDIDATE DASHBOARD
+        </p>
+
+        <h1>
+            My Applications
+        </h1>
+
+        <p class="subtitle">
+            Review the jobs you have applied for and follow each
+            recorded application-status update.
+        </p>
+
+    </section>
+
+
+    <!-- GLOBAL STATUS MESSAGE -->
+
+    <div
+        id="tracker-message"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+        hidden>
+    </div>
+
+
+    <!-- APPLICATION HISTORY -->
+
+    <section class="profile-section">
+
+        <div class="section-heading tracker-section-heading">
+
+            <div>
+
+                <h2>
+                    Application History
+                </h2>
+
+                <p>
+                    Your current application status and the dates
+                    recorded for each change.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="refresh-applications"
+                class="secondary-button">
+
+                Refresh
+
+            </button>
+
+        </div>
+
+
+        <!-- LOADING STATE -->
+
+        <div
+            id="applications-loading"
+            class="tracker-loading"
+            role="status">
+
+            Loading your applications...
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+
+        <div
+            id="applications-empty"
+            class="empty-state"
+            hidden>
+
+            <h3>
+                No applications yet
+            </h3>
+
+            <p>
+                You have not submitted any job applications.
+            </p>
+
+            <a
+                href="/jobs"
+                class="primary-link">
+
+                Browse available jobs
+
+            </a>
+
+        </div>
+
+
+        <!-- APPLICATION CARDS ARE INSERTED HERE BY JAVASCRIPT -->
+
+        <div
+            id="applications-list"
+            class="applications-list"
+            aria-live="polite">
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ACCOUNT NAVIGATION -->
+
+<nav
+    class="account-navigation tracker-account-navigation"
+    aria-label="Account navigation">
+
+    <a href="/login" id="login-link">
+        Sign In
+    </a>
+
+    <a href="/register" id="register-link">
+        Create Account
+    </a>
+
+    <span id="auth-user" hidden></span>
+
+    <button
+        id="logout-button"
+        type="button"
+        hidden>
+
+        Sign Out
+
+    </button>
+
+</nav>
+
+
+<script type="module" src="/static/js/auth.js"></script>
+
+</body>
+</html>

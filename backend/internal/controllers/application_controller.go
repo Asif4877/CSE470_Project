@@ -211,3 +211,61 @@ func (ac *ApplicationController) SubmitApplication(
 		"data":    result,
 	})
 }
+
+// ------------------------------------------------------------
+// LIST THE CANDIDATE'S APPLICATIONS
+// ------------------------------------------------------------
+
+func (ac *ApplicationController) ListCandidateApplications(
+	c *gin.Context,
+) {
+
+	// Retrieve the authenticated candidate ID from Gin context.
+	//
+	// This helper already exists in job_controller.go.
+	// Do not define it again.
+
+	candidateID, ok := candidateIDFromContext(c)
+
+	if !ok {
+		return
+	}
+
+	applications, err := ac.service.ListCandidateApplications(
+		c.Request.Context(),
+		candidateID,
+	)
+
+	// Invalid candidate identifier.
+
+	if errors.Is(err, services.ErrInvalidApplicationID) {
+
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "invalid candidate ID",
+		})
+
+		return
+	}
+
+	// Unexpected database or service error.
+
+	if err != nil {
+
+		log.Printf(
+			"Failed to retrieve candidate applications: %v",
+			err,
+		)
+
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "unable to retrieve your applications",
+		})
+
+		return
+	}
+
+	// Successful response.
+
+	c.JSON(http.StatusOK, gin.H{
+		"data": applications,
+	})
+}

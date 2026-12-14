@@ -26,6 +26,11 @@ func RegisterRoutes(
 	router.GET("/register", pageController.Register)
 	router.GET("/candidate/profile", pageController.CandidateProfile)
 
+	router.GET(
+		"/candidate/applications",
+		pageController.CandidateApplications,
+	)
+
 	// Health check.
 	router.GET("/health", healthController.Check)
 
@@ -63,6 +68,14 @@ func RegisterRoutes(
 	candidateAPI.GET("/me", authController.Me)
 
 	// Applications.
+
+	// Retrieve the authenticated candidate's applications and status history.
+	candidateAPI.GET(
+		"/applications",
+		applicationController.ListCandidateApplications,
+	)
+
+	// Submit an application to a job.
 	candidateAPI.POST(
 		"/jobs/:jobID/applications",
 		applicationController.SubmitApplication,

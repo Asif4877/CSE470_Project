@@ -1,0 +1,466 @@
+/* ============================================================
+   APPLICATION TRACKER CONTAINER
+   ============================================================ */
+
+.tracker-container {
+    max-width: 1000px;
+}
+
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+
+.tracker-section-heading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px;
+}
+
+.tracker-section-heading .secondary-button {
+    flex: 0 0 auto;
+}
+
+
+/* ============================================================
+   LOADING STATE
+   ============================================================ */
+
+.tracker-loading {
+    color: var(--candidate-muted);
+
+    padding: 12px 0;
+}
+
+
+/* Hide elements when their hidden attribute is present. */
+
+#tracker-message[hidden],
+#applications-loading[hidden],
+#applications-empty[hidden] {
+    display: none;
+}
+
+
+/* ============================================================
+   APPLICATION LIST
+   ============================================================ */
+
+.applications-list {
+    display: grid;
+
+    gap: 18px;
+}
+
+
+/* ============================================================
+   APPLICATION CARD
+   ============================================================ */
+
+.application-card {
+    min-width: 0;
+
+    padding: 20px;
+
+    border: 1px solid var(--candidate-border);
+
+    border-radius: 11px;
+
+    background: var(--candidate-surface);
+}
+
+
+/* ============================================================
+   APPLICATION CARD HEADER
+   ============================================================ */
+
+.application-card-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 16px;
+}
+
+
+.application-title-group {
+    min-width: 0;
+}
+
+
+.application-job-title {
+    margin: 0 0 5px;
+
+    font-size: 19px;
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}
+
+
+.application-company {
+    margin: 0;
+
+    color: var(--candidate-muted);
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   CURRENT STATUS BADGE
+   ============================================================ */
+
+.application-status-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    padding: 6px 11px;
+
+    border: 1px solid var(--candidate-border);
+
+    border-radius: 999px;
+
+    background: var(--candidate-bg);
+
+    color: var(--candidate-text);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* Submitted and Under Review */
+
+.application-status-badge[data-status="submitted"],
+.application-status-badge[data-status="under_review"] {
+    border-color: #60a5fa;
+
+    color: #1d4ed8;
+}
+
+
+/* Shortlisted and Interview */
+
+.application-status-badge[data-status="shortlisted"],
+.application-status-badge[data-status="interview"] {
+    border-color: #a78bfa;
+
+    color: #6d28d9;
+}
+
+
+/* Offer and Hired */
+
+.application-status-badge[data-status="offered"],
+.application-status-badge[data-status="hired"] {
+    border-color: #22c55e;
+
+    color: #15803d;
+}
+
+
+/* Rejected */
+
+.application-status-badge[data-status="rejected"] {
+    border-color: #f87171;
+
+    color: #b91c1c;
+}
+
+
+/* Withdrawn */
+
+.application-status-badge[data-status="withdrawn"] {
+    border-color: #9ca3af;
+
+    color: var(--candidate-muted);
+}
+
+
+/* Dark-theme badge text */
+
+html[data-theme="dark"] .application-status-badge[data-status="submitted"],
+html[data-theme="dark"] .application-status-badge[data-status="under_review"] {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .application-status-badge[data-status="shortlisted"],
+html[data-theme="dark"] .application-status-badge[data-status="interview"] {
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .application-status-badge[data-status="offered"],
+html[data-theme="dark"] .application-status-badge[data-status="hired"] {
+    color: #86efac;
+}
+
+html[data-theme="dark"] .application-status-badge[data-status="rejected"] {
+    color: #fca5a5;
+}
+
+
+/* ============================================================
+   JOB METADATA
+   ============================================================ */
+
+.application-metadata {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 15px 0 20px;
+}
+
+
+.application-meta-item {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    background: var(--candidate-bg);
+
+    color: var(--candidate-muted);
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   TIMELINE HEADING
+   ============================================================ */
+
+.timeline-heading {
+    margin: 0 0 13px;
+
+    font-size: 15px;
+}
+
+
+/* ============================================================
+   STATUS TIMELINE
+   ============================================================ */
+
+.status-timeline {
+    display: grid;
+
+    gap: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+
+.timeline-event {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 16px minmax(0, 1fr);
+
+    gap: 12px;
+
+    min-height: 65px;
+
+    padding-bottom: 18px;
+}
+
+
+/* Vertical connecting line */
+
+.timeline-event:not(:last-child)::before {
+    position: absolute;
+
+    top: 13px;
+
+    bottom: -1px;
+
+    left: 6px;
+
+    width: 2px;
+
+    background: var(--candidate-border);
+
+    content: "";
+}
+
+
+/* Timeline marker */
+
+.timeline-marker {
+    position: relative;
+
+    z-index: 1;
+
+    width: 14px;
+
+    height: 14px;
+
+    margin-top: 2px;
+
+    border: 3px solid var(--candidate-primary);
+
+    border-radius: 50%;
+
+    background: var(--candidate-surface);
+}
+
+
+/* Timeline content */
+
+.timeline-event-content {
+    min-width: 0;
+}
+
+
+.timeline-event-heading {
+    display: flex;
+
+    align-items: baseline;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 5px 14px;
+}
+
+
+.timeline-status {
+    font-size: 14px;
+}
+
+
+/* Timeline supporting text */
+
+.timeline-date,
+.timeline-transition,
+.timeline-source,
+.timeline-empty {
+    color: var(--candidate-muted);
+
+    font-size: 12px;
+}
+
+
+.timeline-transition {
+    margin: 5px 0 0;
+
+    line-height: 1.45;
+}
+
+
+.timeline-source {
+    margin: 4px 0 0;
+}
+
+
+.timeline-empty {
+    margin: 0;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   EMPTY STATE LINK
+   ============================================================ */
+
+.primary-link {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    background: var(--candidate-primary);
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.primary-link:hover {
+    opacity: 0.9;
+}
+
+
+/* ============================================================
+   ACCOUNT NAVIGATION
+   ============================================================ */
+
+.tracker-account-navigation {
+    justify-content: center;
+
+    padding: 16px;
+
+    color: var(--candidate-muted);
+}
+
+
+.tracker-account-navigation button {
+    padding: 8px 12px;
+
+    border: 1px solid var(--candidate-border);
+
+    border-radius: 7px;
+
+    background: var(--candidate-surface);
+
+    color: var(--candidate-text);
+}
+
+
+/* ============================================================
+   RESPONSIVE LAYOUT
+   ============================================================ */
+
+@media (max-width: 650px) {
+
+    .tracker-section-heading {
+        align-items: flex-start;
+    }
+
+    .application-card {
+        padding: 16px;
+    }
+
+    .application-card-header {
+        flex-direction: column;
+    }
+
+    .timeline-event-heading {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}

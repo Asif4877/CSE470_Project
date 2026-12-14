@@ -53,3 +53,30 @@ type ApplicationSubmissionResult struct {
 	Status      string    `json:"status"`
 	SubmittedAt time.Time `json:"submitted_at"`
 }
+
+// CandidateApplicationTrackerItem represents one application owned by the
+// authenticated candidate, together with its recorded status timeline.
+type CandidateApplicationTrackerItem struct {
+	ID             string                         `json:"id"`
+	JobID          string                         `json:"job_id"`
+	JobTitle       string                         `json:"job_title"`
+	CompanyName    string                         `json:"company_name"`
+	City           string                         `json:"city,omitempty"`
+	Country        string                         `json:"country,omitempty"`
+	EmploymentType string                         `json:"employment_type"`
+	WorkplaceType  string                         `json:"workplace_type"`
+	Status         string                         `json:"status"`
+	SubmittedAt    time.Time                      `json:"submitted_at"`
+	UpdatedAt      time.Time                      `json:"updated_at"`
+	History        []ApplicationStatusHistoryItem `json:"history"`
+}
+
+// ApplicationStatusHistoryItem represents one actual status-change record
+// stored in application_status_history.
+type ApplicationStatusHistoryItem struct {
+	ID             string    `json:"id"`
+	PreviousStatus *string   `json:"previous_status"`
+	NewStatus      string    `json:"new_status"`
+	ChangeSource   string    `json:"change_source"`
+	ChangedAt      time.Time `json:"changed_at"`
+}
