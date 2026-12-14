@@ -464,3 +464,96 @@ html[data-theme="dark"] .application-status-badge[data-status="rejected"] {
     }
 
 }
+
+/* ============================================================
+   AUTOMATIC APPLICATION UPDATE STATUS
+   ============================================================ */
+
+.tracker-live-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin: 14px 0 18px;
+
+    color: var(--candidate-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+/* Connection indicator */
+
+.tracker-live-status::before {
+
+    content: "";
+
+    display: inline-block;
+
+    flex: 0 0 8px;
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #9ca3af;
+
+}
+
+
+/* Connected */
+
+.tracker-live-status[data-state="connected"]::before {
+
+    background: #16a34a;
+
+}
+
+
+/* Connecting */
+
+.tracker-live-status[data-state="connecting"]::before {
+
+    background: #eab308;
+
+}
+
+
+/* Connection problem */
+
+.tracker-live-status[data-state="error"]::before {
+
+    background: #dc2626;
+
+}
+
+
+html[data-theme="dark"] .tracker-live-status {
+
+    color: var(--candidate-muted);
+
+}
+
+/* Refresh button feedback */
+
+#refresh-applications {
+    min-width: 105px;
+    transition: opacity 0.2s ease;
+}
+
+#refresh-applications:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+#refresh-applications[aria-busy="true"] {
+    opacity: 0.7;
+}

@@ -10,10 +10,17 @@
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="/static/css/theme.css">
     <link rel="stylesheet" href="/static/css/candidate-profile.css">
-    <link rel="stylesheet" href="/static/css/application-tracker.css?v=milestone11">
+
+    <link
+        rel="stylesheet"
+        href="/static/css/application-tracker.css?v=milestone11-fix">
 
     <script src="/static/js/theme.js" defer></script>
-    <script src="/static/js/application-tracker.js?v=milestone11" defer></script>
+
+    <script
+        src="/static/js/application-tracker.js?v=milestone11-fix"
+        defer>
+    </script>
 </head>
 
 <body>
@@ -28,17 +35,11 @@
 
         <nav aria-label="Main navigation">
 
-            <a href="/">
-                Home
-            </a>
+            <a href="/">Home</a>
 
-            <a href="/jobs">
-                Jobs
-            </a>
+            <a href="/jobs">Jobs</a>
 
-            <a href="/candidate/profile">
-                My Profile
-            </a>
+            <a href="/candidate/profile">My Profile</a>
 
             <a
                 href="/candidate/applications"
@@ -88,7 +89,7 @@
     </section>
 
 
-    <!-- GLOBAL STATUS MESSAGE -->
+    <!-- GLOBAL MESSAGE -->
 
     <div
         id="tracker-message"
@@ -99,7 +100,7 @@
     </div>
 
 
-    <!-- APPLICATION HISTORY -->
+    <!-- APPLICATION HISTORY: EXACTLY ONE SECTION -->
 
     <section class="profile-section">
 
@@ -118,6 +119,9 @@
 
             </div>
 
+
+            <!-- THE ONLY REFRESH BUTTON -->
+
             <button
                 type="button"
                 id="refresh-applications"
@@ -130,7 +134,20 @@
         </div>
 
 
-        <!-- LOADING STATE -->
+        <!-- AUTOMATIC UPDATE STATUS -->
+
+        <p
+            id="tracker-live-status"
+            class="tracker-live-status"
+            role="status"
+            aria-live="polite">
+
+            Connecting to application updates...
+
+        </p>
+
+
+        <!-- LOADING -->
 
         <div
             id="applications-loading"
@@ -168,7 +185,7 @@
         </div>
 
 
-        <!-- APPLICATION CARDS ARE INSERTED HERE BY JAVASCRIPT -->
+        <!-- APPLICATION CARDS -->
 
         <div
             id="applications-list"
