@@ -27,6 +27,11 @@ func RegisterRoutes(
 	router.GET("/candidate/profile", pageController.CandidateProfile)
 
 	router.GET(
+		"/candidate/recommendations",
+		pageController.Recommendations,
+	)
+
+	router.GET(
 		"/candidate/applications",
 		pageController.CandidateApplications,
 	)
@@ -66,6 +71,12 @@ func RegisterRoutes(
 	)
 
 	candidateAPI.GET("/me", authController.Me)
+
+	// Personalized Jobs For You recommendations.
+	candidateAPI.GET(
+		"/recommendations",
+		jobController.ListRecommendations,
+	)
 
 	// Applications.
 

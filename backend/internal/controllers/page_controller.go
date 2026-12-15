@@ -50,3 +50,11 @@ func (pc *PageController) CandidateApplications(c *gin.Context) {
 		"Title": "My Applications",
 	})
 }
+
+// Recommendations renders the candidate's personalized Jobs For You page.
+func (pc *PageController) Recommendations(c *gin.Context) {
+
+	c.HTML(http.StatusOK, "recommendations.html", gin.H{
+		"Title": "Jobs For You",
+	})
+}

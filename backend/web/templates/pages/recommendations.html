@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{.Title}}</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <link rel="stylesheet"
+          href="/static/css/theme.css">
+
+    <link rel="stylesheet"
+          href="/static/css/recommendations.css?v=milestone12">
+
+
+    <script src="/static/js/theme.js" defer></script>
+
+    <script
+        src="/static/js/recommendations.js?v=milestone12"
+        defer>
+    </script>
+
+</head>
+
+<body>
+
+
+<header class="recommendations-header">
+
+    <div class="recommendations-header-inner">
+
+        <a href="/" class="recommendations-brand">
+            Recruitment Portal
+        </a>
+
+
+        <nav aria-label="Candidate navigation">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/jobs">
+                Browse Jobs
+            </a>
+
+            <a href="/candidate/profile">
+                My Profile
+            </a>
+
+            <a
+                href="/candidate/recommendations"
+                class="active"
+                aria-current="page">
+
+                Jobs For You
+
+            </a>
+
+            <a href="/candidate/applications">
+                My Applications
+            </a>
+
+        </nav>
+
+
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Toggle color theme">
+
+            Dark Mode
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="recommendations-container">
+
+
+    <!-- ===================================================== -->
+    <!-- PAGE INTRODUCTION -->
+    <!-- ===================================================== -->
+
+    <section class="recommendations-intro">
+
+        <p class="recommendations-eyebrow">
+            PERSONALIZED OPPORTUNITIES
+        </p>
+
+        <h1>
+            Jobs For You
+        </h1>
+
+        <p>
+            Job opportunities ranked using your profile skills,
+            academic department, graduation-year eligibility,
+            and previous application activity.
+        </p>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- GLOBAL MESSAGE -->
+    <!-- ===================================================== -->
+
+    <div
+        id="recommendation-message"
+        class="recommendation-message"
+        role="status"
+        aria-live="polite"
+        hidden>
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- PROFILE COMPLETENESS -->
+    <!-- ===================================================== -->
+
+    <section
+        id="recommendation-profile-panel"
+        class="recommendation-profile-panel"
+        aria-labelledby="recommendation-profile-title"
+        hidden>
+
+        <h2 id="recommendation-profile-title">
+            Improve your recommendations
+        </h2>
+
+        <p id="recommendation-profile-summary"></p>
+
+        <ul id="recommendation-profile-missing"></ul>
+
+        <a
+            href="/candidate/profile"
+            class="recommendation-profile-link">
+
+            Complete your profile
+
+        </a>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- RECOMMENDATIONS -->
+    <!-- ===================================================== -->
+
+    <section
+        class="recommendation-section"
+        aria-labelledby="recommendation-list-title">
+
+
+        <div class="recommendation-section-heading">
+
+            <div>
+
+                <h2 id="recommendation-list-title">
+                    Recommended opportunities
+                </h2>
+
+                <p>
+                    Higher percentages indicate stronger alignment
+                    with the information available in your profile.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="refresh-recommendations"
+                class="recommendation-refresh-button">
+
+                Refresh
+
+            </button>
+
+        </div>
+
+
+        <!-- SCORING EXPLANATION -->
+
+        <p class="recommendation-scoring-note">
+
+            Match score: skills 50%, department 20%,
+            graduation-year eligibility 20%, and previous
+            application patterns 10%.
+
+            The score is normalized over factors that can
+            be evaluated.
+
+            Jobs outside a stated graduation-year range are
+            excluded when your graduation year is known.
+
+        </p>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="recommendations-loading"
+            class="recommendations-loading"
+            role="status"
+            hidden>
+
+            Finding opportunities that match your profile...
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+
+        <div
+            id="recommendations-empty"
+            class="recommendations-empty"
+            hidden>
+
+            <h3>
+                No recommendations available right now
+            </h3>
+
+            <p>
+                There are currently no eligible published jobs
+                to recommend. You can browse all available
+                opportunities instead.
+            </p>
+
+            <a
+                href="/jobs"
+                class="recommendation-primary-link">
+
+                Browse all jobs
+
+            </a>
+
+        </div>
+
+
+        <!-- GENERATED RECOMMENDATION CARDS -->
+
+        <div
+            id="recommendations-list"
+            class="recommendations-list">
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<!-- ========================================================= -->
+<!-- ACCOUNT NAVIGATION -->
+<!-- ========================================================= -->
+
+<nav
+    class="recommendations-account-navigation"
+    aria-label="Account navigation">
+
+    <a href="/login" id="login-link">
+        Sign In
+    </a>
+
+    <a href="/register" id="register-link">
+        Create Account
+    </a>
+
+    <span id="auth-user" hidden></span>
+
+    <button
+        id="logout-button"
+        type="button"
+        hidden>
+
+        Sign Out
+
+    </button>
+
+</nav>
+
+
+<script
+    type="module"
+    src="/static/js/auth.js">
+</script>
+
+
+</body>
+</html>

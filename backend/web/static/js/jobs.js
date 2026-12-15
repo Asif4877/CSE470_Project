@@ -1140,6 +1140,19 @@ jobsList.addEventListener("click", event => {
 
 async function initializeJobsPage() {
 
+    // Read a keyword supplied by a recommendation card.
+    // Example: /jobs?q=Backend%20Developer%20Intern
+
+    const initialKeyword =
+        new URLSearchParams(window.location.search).get("q");
+
+    if (initialKeyword) {
+
+        keywordFilter.value =
+            initialKeyword.slice(0, 100);
+
+    }
+
     await loadSkills();
 
     await loadJobs(1);

@@ -310,3 +310,62 @@ func parseDeadlineDate(
 
 	return &parsed, nil
 }
+
+// ListRecommendations returns personalized job recommendations
+// for the authenticated candidate.
+//
+// The candidate ID is taken from authentication context,
+// never from a client-supplied URL parameter.
+func (jc *JobController) ListRecommendations(c *gin.Context) {
+
+	candidateID, ok := candidateIDFromContext(c)
+
+	if !ok {
+		return
+	}
+
+	result, err := jc.service.GetRecommendations(
+		c.Request.Context(),
+		candidateID,
+	)
+
+	if errors.Is(
+		err,
+		services.ErrInvalidRecommendationCandidateID,
+	) {
+
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "invalid candidate account",
+		})
+
+		return
+	}
+
+	if errors.Is(
+		err,
+		services.ErrRecommendationRepositoryUnavailable,
+	) {
+
+		c.JSON(http.StatusServiceUnavailable, gin.H{
+			"error": "job recommendations are temporarily unavailable",
+		})
+
+		return
+	}
+
+	if err != nil {
+
+		log.Printf(
+			"Failed to generate job recommendations: %v",
+			err,
+		)
+
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": "unable to generate job recommendations",
+		})
+
+		return
+	}
+
+	c.JSON(http.StatusOK, result)
+}
