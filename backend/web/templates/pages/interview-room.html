@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/interview-room.js" defer></script>
+    <style>
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .video-box { background: #0f172a; border-radius: 10px; overflow: hidden; position: relative; aspect-ratio: 4 / 3; }
+        .video-box video { width: 100%; height: 100%; object-fit: cover; }
+        .video-box span { position: absolute; left: 10px; bottom: 8px; color: #fff; font-size: 0.85rem; text-shadow: 0 0 4px #000; }
+    </style>
+</head>
+<body>
+<header id="portal-header"></header>
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1 id="room-title">Video interview</h1>
+            <p id="room-subtitle" class="muted"></p>
+        </div>
+        <a id="back-link" class="secondary-button" href="/">Back</a>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+    <div id="call-status" class="status-message info">Preparing...</div>
+
+    <section class="card">
+        <div class="video-grid">
+            <div class="video-box"><video id="remote-video" autoplay playsinline></video><span id="remote-label">Waiting for the other participant</span></div>
+            <div class="video-box"><video id="local-video" autoplay playsinline muted></video><span>You</span></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+            <button type="button" id="join-button" class="primary-button">Join interview</button>
+            <button type="button" id="mic-button" class="secondary-button" disabled>Mute microphone</button>
+            <button type="button" id="cam-button" class="secondary-button" disabled>Turn camera off</button>
+            <button type="button" id="leave-button" class="danger-button" disabled>Leave</button>
+        </div>
+        <p class="hint">Allow camera and microphone access when your browser asks. Video is sent directly between the two participants.</p>
+    </section>
+</main>
+</body>
+</html>

@@ -101,7 +101,7 @@ func run() error {
 	// 9. Serve static assets.
 	router.Static("/static", "./web/static")
 
-	// 10. Register routes.
+	// 10. Register routes of the original (candidate) features.
 	routes.RegisterRoutes(
 		router,
 		pageController,
@@ -114,7 +114,33 @@ func run() error {
 		authenticator,
 	)
 
-	// 11. Start the application.
+	// 11. Feature modules: company, vacancies, applicants, moderation,
+	// interviews and notifications. Each module wires its own
+	// repository -> service -> controller chain.
+	membershipRepository := repositories.NewMembershipRepository(pool)
+
+	appCtx, cancelBackground := context.WithCancel(context.Background())
+	defer cancelBackground()
+
+	for _, module := range buildModules(Deps{
+		Pool:           pool,
+		Config:         cfg,
+		Storage:        candidateStorage,
+		Membership:     membershipRepository,
+		RecruiterScope: services.NewRecruiterScope(membershipRepository),
+	}) {
+		if module.Routes != nil {
+			module.Routes(router, authenticator)
+		}
+
+		if module.Background != nil {
+			go module.Background(appCtx)
+		}
+
+		log.Printf("Module loaded: %s", module.Name)
+	}
+
+	// 12. Start the application.
 	address := ":" + cfg.Port
 	log.Printf("Starting server on %s", address)
 

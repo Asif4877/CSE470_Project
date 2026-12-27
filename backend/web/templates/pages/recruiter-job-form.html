@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/recruiter-job-form.js" defer data-job-id="{{ .JobID }}"></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1 id="form-title">New vacancy</h1>
+            <p id="form-status"></p>
+        </div>
+        <a href="/recruiter/jobs" class="secondary-button">Back to dashboard</a>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <form id="job-form" novalidate>
+
+        <section class="card">
+            <h2>Vacancy details</h2>
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label for="title">Title *</label>
+                    <input id="title" maxlength="150" required>
+                </div>
+                <div class="form-field full-width">
+                    <label for="description">Description *</label>
+                    <textarea id="description" maxlength="10000" required></textarea>
+                </div>
+                <div class="form-field full-width">
+                    <label for="requirements">Requirements</label>
+                    <textarea id="requirements" maxlength="10000"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="employment_type">Employment type *</label>
+                    <select id="employment_type">
+                        <option value="internship">Internship</option>
+                        <option value="full_time">Full time</option>
+                        <option value="part_time">Part time</option>
+                        <option value="contract">Contract</option>
+                        <option value="temporary">Temporary</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="workplace_type">Workplace</label>
+                    <select id="workplace_type">
+                        <option value="onsite">On-site</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="remote">Remote</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="city">City</label>
+                    <input id="city" maxlength="100">
+                </div>
+                <div class="form-field">
+                    <label for="country">Country</label>
+                    <input id="country" maxlength="100">
+                </div>
+                <div class="form-field">
+                    <label for="department_id">Department</label>
+                    <select id="department_id"><option value="">Any department</option></select>
+                </div>
+                <div class="form-field">
+                    <label for="deadline">Application deadline *</label>
+                    <input id="deadline" type="datetime-local" required>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Compensation (optional)</h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="salary_min">Minimum</label>
+                    <input id="salary_min" type="number" min="0" step="0.01">
+                </div>
+                <div class="form-field">
+                    <label for="salary_max">Maximum</label>
+                    <input id="salary_max" type="number" min="0" step="0.01">
+                </div>
+                <div class="form-field">
+                    <label for="salary_currency">Currency (3 letters)</label>
+                    <input id="salary_currency" maxlength="3" placeholder="USD">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Eligibility and skills</h2>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="grad_from">Graduation year from</label>
+                    <input id="grad_from" type="number" min="1900" max="2200">
+                </div>
+                <div class="form-field">
+                    <label for="grad_to">Graduation year to</label>
+                    <input id="grad_to" type="number" min="1900" max="2200">
+                </div>
+            </div>
+
+            <div class="form-field" style="margin-top:14px">
+                <label for="skill-search">Add skills</label>
+                <input id="skill-search" type="search" placeholder="Type to search skills" autocomplete="off">
+                <div id="skill-results" class="row"></div>
+            </div>
+            <div id="selected-skills" class="row" style="margin-top:10px"></div>
+        </section>
+
+        <section class="card">
+            <h2>Screening questions</h2>
+            <p class="muted">Candidates answer these when they apply. Required questions must be answered.</p>
+            <p id="questions-locked" class="status-message info" hidden>
+                Candidates have already applied, so the questions can no longer be changed.
+            </p>
+            <div id="question-list"></div>
+            <button type="button" id="add-question" class="secondary-button">Add question</button>
+        </section>
+
+        <div class="form-actions">
+            <button type="submit" id="save-button" class="primary-button" data-after="stay">Save</button>
+            <button type="submit" id="publish-button" class="secondary-button" data-after="publish">Save &amp; publish</button>
+        </div>
+    </form>
+
+</main>
+</body>
+</html>

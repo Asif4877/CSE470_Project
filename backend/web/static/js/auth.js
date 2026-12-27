@@ -1,7 +1,18 @@
 import { createClient } from
     "https://esm.sh/@supabase/supabase-js@2";
 
-const DEFAULT_AUTH_REDIRECT = "/candidate/profile";
+// Where each role lands after signing in.
+function homeForRoles(roles = []) {
+    if (roles.includes("admin")) {
+        return "/admin/companies";
+    }
+
+    if (roles.includes("recruiter")) {
+        return "/recruiter/jobs";
+    }
+
+    return "/candidate/profile";
+}
 
 const configResponse = await fetch("/api/v1/public-config");
 
@@ -105,6 +116,17 @@ if (registerForm) {
             return;
         }
 
+        // "candidate" or "recruiter". The database trigger only accepts these
+        // two values; the admin role can never be chosen here.
+        const roleInput = registerForm.querySelector(
+            'input[name="requested_role"]:checked'
+        );
+
+        const requestedRole =
+            roleInput && roleInput.value === "recruiter"
+                ? "recruiter"
+                : "candidate";
+
         showMessage("Creating your account...");
 
         const { data, error } = await supabase.auth.signUp({
@@ -112,7 +134,8 @@ if (registerForm) {
             password,
             options: {
                 data: {
-                    full_name: fullName
+                    full_name: fullName,
+                    requested_role: requestedRole
                 },
 
                 emailRedirectTo:
@@ -127,9 +150,9 @@ if (registerForm) {
 
         if (data.session) {
             try {
-                await verifyBackendSession(data.session);
+                const me = await verifyBackendSession(data.session);
 
-                window.location.assign(DEFAULT_AUTH_REDIRECT);
+                window.location.assign(homeForRoles(me.roles));
 
             } catch (error) {
                 showMessage(error.message, true);
@@ -170,9 +193,9 @@ if (loginForm) {
         }
 
         try {
-            await verifyBackendSession(data.session);
+            const me = await verifyBackendSession(data.session);
 
-            window.location.assign(DEFAULT_AUTH_REDIRECT);
+            window.location.assign(homeForRoles(me.roles));
 
         } catch (error) {
             await supabase.auth.signOut({ scope: "local" });

@@ -56,6 +56,31 @@
 
 </nav>
 
+<script src="/static/js/portal.js"></script>
+
+<script>
+    // Signed-in visitors get a shortcut to the home page of their role
+    // (candidate, recruiter or administrator).
+    (async () => {
+        if (!window.Portal || !Portal.getToken()) {
+            return;
+        }
+
+        try {
+            const me = await Portal.api("/api/v1/me");
+            const link = document.createElement("a");
+
+            link.href = Portal.homeFor(me.roles);
+            link.textContent = "Go to my dashboard";
+            link.id = "dashboard-link";
+
+            document.querySelector(".account-navigation").prepend(link);
+        } catch (error) {
+            /* not signed in: leave the page as it is */
+        }
+    })();
+</script>
+
 <script type="module" src="/static/js/auth.js"></script>
 
 </body>

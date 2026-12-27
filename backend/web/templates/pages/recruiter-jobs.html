@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/recruiter-jobs.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Vacancy Dashboard</h1>
+            <p id="company-line">Your company's vacancies, deadlines and applications.</p>
+        </div>
+        <a href="/recruiter/jobs/new" id="new-job" class="primary-button">New vacancy</a>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <div id="no-company" class="card" hidden>
+        <h2>Create your company first</h2>
+        <p>You need a company profile before you can post vacancies.</p>
+        <a class="primary-button" href="/recruiter/company">Create company profile</a>
+    </div>
+
+    <div id="verification-notice" class="status-message info" hidden>
+        Your company is not verified yet, so vacancies cannot be published.
+        <a href="/recruiter/company">Open the Company page</a> to request verification.
+    </div>
+
+    <section class="card" id="dashboard">
+
+        <div class="row" id="status-tabs" role="tablist" style="margin-bottom:14px"></div>
+
+        <div class="toolbar">
+            <div class="form-field">
+                <label for="keyword">Title</label>
+                <input id="keyword" type="search" placeholder="Search title">
+            </div>
+            <div class="form-field">
+                <label for="deadline-from">Deadline from</label>
+                <input id="deadline-from" type="date">
+            </div>
+            <div class="form-field">
+                <label for="deadline-to">Deadline to</label>
+                <input id="deadline-to" type="date">
+            </div>
+            <button type="button" id="apply-filters" class="secondary-button">Apply</button>
+            <button type="button" id="clear-filters" class="secondary-button">Clear</button>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th><th>Status</th><th>Deadline</th>
+                        <th>Applications</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="job-rows"></tbody>
+            </table>
+        </div>
+        <p id="empty" class="empty-state" hidden>No vacancies match these filters.</p>
+
+        <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" id="prev" class="secondary-button small-button">Previous</button>
+            <span id="page-label" class="muted"></span>
+            <button type="button" id="next" class="secondary-button small-button">Next</button>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

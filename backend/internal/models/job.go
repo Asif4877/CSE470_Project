@@ -17,6 +17,12 @@ type JobListItem struct {
 	RequiredSkills      []string  `json:"required_skills"`
 	ApplicationDeadline time.Time `json:"application_deadline"`
 	PublishedAt         time.Time `json:"published_at"`
+
+	// Shown on the public listing when the recruiter provided them.
+	Requirements   string   `json:"requirements"`
+	SalaryMin      *float64 `json:"salary_min"`
+	SalaryMax      *float64 `json:"salary_max"`
+	SalaryCurrency string   `json:"salary_currency"`
 }
 
 // JobSearchFilters contains the optional filters submitted

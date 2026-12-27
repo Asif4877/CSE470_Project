@@ -1,4 +1,4 @@
-# Environment variables and secrets
+ 
 .env
 .env.*
 !.env.example
@@ -8,7 +8,7 @@
 *.test
 coverage.out
 
-# Logs
+ 
 *.log
 
 # User uploaded files

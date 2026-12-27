@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/recruiter-analytics.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Recruitment Analytics</h1>
+            <p>Real application totals and stage counts for your company's vacancies.</p>
+        </div>
+        <div class="form-field">
+            <label for="job-filter">Vacancy</label>
+            <select id="job-filter"><option value="">All vacancies</option></select>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <div class="stat-grid" id="totals"></div>
+
+    <div class="grid-2">
+        <section class="card">
+            <h2>Applications by stage</h2>
+            <div id="stage-bars"></div>
+        </section>
+        <section class="card">
+            <h2>Applications per day (last 30 days)</h2>
+            <div id="daily-chart"></div>
+        </section>
+    </div>
+
+    <section class="card">
+        <h2>By vacancy</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Vacancy</th><th>Status</th><th>Total</th><th>Submitted</th>
+                        <th>Under Review</th><th>Shortlisted</th><th>Rejected</th>
+                    </tr>
+                </thead>
+                <tbody id="job-rows"></tbody>
+            </table>
+        </div>
+        <p id="empty" class="empty-state" hidden>No vacancies yet.</p>
+    </section>
+
+</main>
+</body>
+</html>
