@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/recruiter-applicants.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Applicants</h1>
+            <p>Review applications, résumés and screening answers, then move candidates through the stages.</p>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <section class="card">
+
+        <div class="row" id="status-tabs" role="tablist" style="margin-bottom:14px"></div>
+
+        <div class="toolbar">
+            <div class="form-field">
+                <label for="job-filter">Vacancy</label>
+                <select id="job-filter"><option value="">All vacancies</option></select>
+            </div>
+            <div class="form-field">
+                <label for="keyword">Search</label>
+                <input id="keyword" type="search" placeholder="Name, email, university or skill">
+            </div>
+            <div class="form-field">
+                <label for="from">Submitted from</label>
+                <input id="from" type="date">
+            </div>
+            <div class="form-field">
+                <label for="to">Submitted to</label>
+                <input id="to" type="date">
+            </div>
+            <div class="form-field">
+                <label for="sort">Sort</label>
+                <select id="sort">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+            </div>
+            <button type="button" id="apply-filters" class="secondary-button">Apply</button>
+            <button type="button" id="clear-filters" class="secondary-button">Clear</button>
+        </div>
+
+        <div class="row" id="bulk-bar" style="margin-bottom:12px">
+            <span id="selected-count" class="muted">0 selected</span>
+            <select id="bulk-status" aria-label="Move selected to">
+                <option value="under_review">Under Review</option>
+                <option value="shortlisted">Shortlisted</option>
+                <option value="rejected">Rejected</option>
+                <option value="submitted">Submitted</option>
+            </select>
+            <input id="bulk-note" type="text" maxlength="1000" placeholder="Optional note for the candidates">
+            <button type="button" id="bulk-apply" class="primary-button small-button" disabled>Move selected</button>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="select-all" aria-label="Select all on this page"></th>
+                        <th>Candidate</th><th>Vacancy</th><th>Submitted</th><th>Status</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <p id="empty" class="empty-state" hidden>No applications match these filters.</p>
+
+        <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" id="prev" class="secondary-button small-button">Previous</button>
+            <span id="page-label" class="muted"></span>
+            <button type="button" id="next" class="secondary-button small-button">Next</button>
+        </div>
+    </section>
+
+</main>
+
+<div class="modal-backdrop" id="detail-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="row">
+            <h2 id="detail-title">Application</h2>
+            <span class="spacer"></span>
+            <button type="button" id="detail-close" class="secondary-button small-button">Close</button>
+        </div>
+        <div id="detail-body"></div>
+    </div>
+</div>
+</body>
+</html>

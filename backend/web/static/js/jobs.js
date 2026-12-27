@@ -653,6 +653,43 @@ function createJobCard(job, savedView = false) {
     description.textContent = job.description;
 
 
+    // Compensation and requirements (only when the recruiter provided them).
+
+    const extras = [];
+
+    if (job.salary_min != null || job.salary_max != null) {
+
+        const compensation = document.createElement("p");
+
+        compensation.className = "job-compensation";
+
+        const currency = job.salary_currency || "";
+        const low = job.salary_min != null ? job.salary_min.toLocaleString() : null;
+        const high = job.salary_max != null ? job.salary_max.toLocaleString() : null;
+
+        compensation.textContent = "Compensation: " + (
+            low !== null && high !== null
+                ? `${currency} ${low} - ${high}`
+                : `${currency} ${low !== null ? "from " + low : "up to " + high}`
+        );
+
+        extras.push(compensation);
+
+    }
+
+    if (job.requirements) {
+
+        const requirements = document.createElement("p");
+
+        requirements.className = "job-requirements";
+
+        requirements.textContent = `Requirements: ${job.requirements}`;
+
+        extras.push(requirements);
+
+    }
+
+
     // Availability status for saved jobs.
 
     if (savedView) {
@@ -738,6 +775,21 @@ function createJobCard(job, savedView = false) {
 
         actions.appendChild(applyButton);
 
+
+        // Report button (handled by job-report.js).
+
+        const reportButton = document.createElement("button");
+
+        reportButton.type = "button";
+
+        reportButton.className = "report-job-button";
+
+        reportButton.dataset.reportJobId = job.id;
+
+        reportButton.textContent = "Report";
+
+        actions.appendChild(reportButton);
+
     }
 
 
@@ -753,6 +805,7 @@ function createJobCard(job, savedView = false) {
         deadline,
         skills,
         description,
+        ...extras,
         actions
     );
 

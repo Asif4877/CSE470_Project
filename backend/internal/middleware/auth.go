@@ -57,6 +57,16 @@ func (a *Authenticator) RequireAuthentication() gin.HandlerFunc {
 		// 1. Extract the bearer token.
 		authorization := c.GetHeader("Authorization")
 
+		// Browsers cannot send an Authorization header when opening a
+		// WebSocket, so the video-interview signaling socket passes the token
+		// in the query string. This is accepted ONLY for WebSocket upgrades.
+		if authorization == "" &&
+			strings.EqualFold(c.GetHeader("Upgrade"), "websocket") &&
+			c.Query("access_token") != "" {
+
+			authorization = "Bearer " + c.Query("access_token")
+		}
+
 		parts := strings.Fields(authorization)
 
 		if len(parts) != 2 ||

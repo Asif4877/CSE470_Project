@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/recruiter-interviews.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Interviews</h1>
+            <p>Offer interview times to shortlisted candidates, join video interviews and record notes.</p>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <section class="card">
+        <h2>Offer interview times</h2>
+        <p class="muted">Shortlisted applicants of the chosen vacancy are notified and pick one slot. Times are in your local time zone.</p>
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="job-select">Vacancy (published or closed)</label>
+                <select id="job-select"></select>
+            </div>
+            <div class="form-field">
+                <label for="mode">Format</label>
+                <select id="mode">
+                    <option value="video">Video (in this portal)</option>
+                    <option value="in_person">In person</option>
+                    <option value="phone">Phone</option>
+                </select>
+            </div>
+            <div class="form-field full-width">
+                <label for="instructions">Instructions (optional)</label>
+                <input id="instructions" type="text" maxlength="1000" placeholder="Location, phone number or what to prepare">
+            </div>
+        </div>
+        <div id="slot-inputs"></div>
+        <div class="row" style="margin-top:10px">
+            <button type="button" id="add-slot" class="secondary-button small-button">Add another slot</button>
+            <button type="button" id="offer-slots" class="primary-button">Offer slots</button>
+        </div>
+
+        <h3>Slots for this vacancy</h3>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>When</th><th>Format</th><th>State</th><th>Candidate</th><th></th></tr></thead>
+                <tbody id="slot-rows"></tbody>
+            </table>
+        </div>
+        <p id="slots-empty" class="empty-state" hidden>No slots yet.</p>
+    </section>
+
+    <section class="card">
+        <h2>Booked interviews</h2>
+        <div class="toolbar">
+            <div class="form-field">
+                <label for="status-filter">Status</label>
+                <select id="status-filter">
+                    <option value="">All</option>
+                    <option value="scheduled">Scheduled</option>
+                    <option value="completed">Completed</option>
+                    <option value="no_show">No show</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Candidate</th><th>Vacancy</th><th>When</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="interview-rows"></tbody>
+            </table>
+        </div>
+        <p id="interviews-empty" class="empty-state" hidden>No interviews yet.</p>
+    </section>
+</main>
+
+<div class="modal-backdrop" id="notes-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notes-title">
+        <h2 id="notes-title">Interview notes</h2>
+        <div class="form-field">
+            <label for="notes-text">Notes</label>
+            <textarea id="notes-text" rows="6" maxlength="5000"></textarea>
+        </div>
+        <div class="form-field">
+            <label for="notes-outcome">Outcome / recommendation</label>
+            <input id="notes-outcome" type="text" maxlength="500">
+        </div>
+        <div class="form-field">
+            <label for="notes-result">Mark interview as</label>
+            <select id="notes-result">
+                <option value="">Keep current status</option>
+                <option value="completed">Completed</option>
+                <option value="no_show">Candidate did not attend</option>
+            </select>
+        </div>
+        <div class="row">
+            <button type="button" id="notes-save" class="primary-button">Save notes</button>
+            <button type="button" id="notes-close" class="secondary-button">Cancel</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

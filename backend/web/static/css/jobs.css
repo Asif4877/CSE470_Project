@@ -1078,3 +1078,59 @@
 
     text-decoration: none;
 }
+
+/* =============================================================================
+   Dark theme overrides (html[data-theme="dark"], set by theme.js).
+   The rules above use fixed light-mode colours; these adjust them for dark mode.
+   ========================================================================== */
+html[data-theme="dark"] .jobs-navigation,
+html[data-theme="dark"] .jobs-navigation button,
+html[data-theme="dark"] .job-search-panel,
+html[data-theme="dark"] .job-card,
+html[data-theme="dark"] .application-dialog,
+html[data-theme="dark"] .application-dialog-header,
+html[data-theme="dark"] .application-section,
+html[data-theme="dark"] .screening-question {
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .search-field select,
+html[data-theme="dark"] .pagination button,
+html[data-theme="dark"] .search-actions .secondary-button,
+html[data-theme="dark"] #application-resume,
+html[data-theme="dark"] .screening-question select,
+html[data-theme="dark"] #application-cover-letter,
+html[data-theme="dark"] .application-form-actions button {
+    border-color: #6b7280;
+}
+
+html[data-theme="dark"] .search-field option,
+html[data-theme="dark"] .search-field optgroup,
+html[data-theme="dark"] .screening-question select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .job-status.open,
+html[data-theme="dark"] .application-message.success {
+    color: #4ade80;
+    border-color: #22c55e;
+}
+
+html[data-theme="dark"] .job-status.unavailable,
+html[data-theme="dark"] .application-message.error,
+html[data-theme="dark"] .application-error,
+html[data-theme="dark"] .required-marker {
+    color: #f87171;
+    border-color: #ef4444;
+}
+
+html[data-theme="dark"] .application-dialog {
+    background: var(--surface);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .application-dialog,
+html[data-theme="dark"] .job-card {
+    box-shadow: none;
+}

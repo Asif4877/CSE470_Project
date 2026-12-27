@@ -63,3 +63,14 @@ button {
 #theme-toggle {
     padding: 8px 12px;
 }
+.role-choice {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 14px 0;
+    padding: 10px 14px;
+}
+
+.role-choice label {
+    display: block;
+    margin: 6px 0;
+}

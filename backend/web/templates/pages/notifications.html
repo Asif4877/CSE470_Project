@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/notifications.js" defer></script>
+</head>
+<body>
+
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Notifications</h1>
+            <p>Updates about your applications, interviews, companies and job listings.</p>
+        </div>
+        <div class="row">
+            <label class="row">
+                <input type="checkbox" id="unread-only"> Unread only
+            </label>
+            <button type="button" id="mark-all" class="secondary-button">Mark all as read</button>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <section class="card">
+        <ul id="notification-list" class="list"></ul>
+        <p id="notification-empty" class="empty-state" hidden>You have no notifications.</p>
+        <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" id="load-more" class="secondary-button" hidden>Load more</button>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

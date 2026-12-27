@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/admin-reports.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Job Moderation</h1>
+            <p>Review suspicious-job reports. Dismiss a report or hide the vacancy; every decision is kept on record.</p>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <div class="row" id="tabs" style="margin-bottom:14px" role="tablist">
+        <button type="button" role="tab" data-tab="reports" class="primary-button small-button">Reports</button>
+        <button type="button" role="tab" data-tab="hidden" class="secondary-button small-button">Hidden vacancies</button>
+    </div>
+
+    <section class="card" id="reports-panel">
+        <div class="toolbar">
+            <div class="form-field">
+                <label for="status-filter">Status</label>
+                <select id="status-filter">
+                    <option value="pending">Pending</option>
+                    <option value="dismissed">Dismissed</option>
+                    <option value="job_hidden">Vacancy hidden</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Vacancy</th><th>Reason</th><th>Reported by</th><th>Reported</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="report-rows"></tbody>
+            </table>
+        </div>
+        <p id="empty" class="empty-state" hidden>No reports match this filter.</p>
+        <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" id="prev" class="secondary-button small-button">Previous</button>
+            <span id="page-label" class="muted"></span>
+            <button type="button" id="next" class="secondary-button small-button">Next</button>
+        </div>
+    </section>
+
+    <section class="card" id="hidden-panel" hidden>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Vacancy</th><th>Company</th><th>Hidden</th><th>Reason</th><th></th></tr>
+                </thead>
+                <tbody id="hidden-rows"></tbody>
+            </table>
+        </div>
+        <p id="hidden-empty" class="empty-state" hidden>No vacancies are hidden.</p>
+    </section>
+
+</main>
+
+<div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="row">
+            <h2 id="modal-title">Report</h2>
+            <span class="spacer"></span>
+            <button type="button" id="modal-close" class="secondary-button small-button">Close</button>
+        </div>
+        <div id="modal-body"></div>
+    </div>
+</div>
+</body>
+</html>

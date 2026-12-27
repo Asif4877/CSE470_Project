@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/recruiter-company.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Company Profile</h1>
+            <p>Your company details and verification status.</p>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <section class="card" id="verification-card" hidden>
+        <h2>Verification status</h2>
+        <p><span id="verification-badge"></span></p>
+        <p id="verification-text" class="muted"></p>
+        <p id="verification-reason" class="status-message error" hidden></p>
+        <div id="verification-request" hidden>
+            <div class="form-field">
+                <label for="verification-note">Note for the administrators (optional)</label>
+                <textarea id="verification-note" maxlength="1000"
+                          placeholder="Anything that helps us confirm your company is genuine"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="request-verification" class="primary-button">Request verification</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 id="form-heading">Create your company</h2>
+        <form id="company-form" novalidate>
+            <div class="form-grid">
+                <div class="form-field full-width">
+                    <label for="name">Company name *</label>
+                    <input id="name" name="name" maxlength="120" required>
+                </div>
+                <div class="form-field">
+                    <label for="industry">Industry</label>
+                    <input id="industry" name="industry" maxlength="100">
+                </div>
+                <div class="form-field">
+                    <label for="website">Website</label>
+                    <input id="website" name="website" type="text" placeholder="https://example.com" maxlength="300">
+                </div>
+                <div class="form-field">
+                    <label for="city">City</label>
+                    <input id="city" name="city" maxlength="100">
+                </div>
+                <div class="form-field">
+                    <label for="country">Country</label>
+                    <input id="country" name="country" maxlength="100">
+                </div>
+                <div class="form-field full-width">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" maxlength="5000"></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" id="save-button" class="primary-button">Create company</button>
+            </div>
+        </form>
+    </section>
+
+</main>
+</body>
+</html>

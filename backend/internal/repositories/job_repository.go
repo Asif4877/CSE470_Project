@@ -79,7 +79,12 @@ func (r *JobRepository) SearchPublished(
 			),
 
 			j.application_deadline,
-			COALESCE(j.published_at, j.created_at)
+			COALESCE(j.published_at, j.created_at),
+
+			COALESCE(j.requirements, ''),
+			j.salary_min::float8,
+			j.salary_max::float8,
+			COALESCE(j.salary_currency::text, '')
 
 		FROM public.jobs AS j
 
@@ -197,6 +202,10 @@ func (r *JobRepository) SearchPublished(
 			&job.RequiredSkills,
 			&job.ApplicationDeadline,
 			&job.PublishedAt,
+			&job.Requirements,
+			&job.SalaryMin,
+			&job.SalaryMax,
+			&job.SalaryCurrency,
 		)
 
 		if err != nil {

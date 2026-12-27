@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }}</title>
+    <link rel="stylesheet" href="/static/css/portal.css">
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/portal.js"></script>
+    <script src="/static/js/admin-companies.js" defer></script>
+</head>
+<body>
+<header id="portal-header"></header>
+
+<main class="page-container">
+
+    <div class="page-title">
+        <div>
+            <h1>Company Verification</h1>
+            <p>Review company profiles and approve or reject them. Decisions are recorded permanently.</p>
+        </div>
+    </div>
+
+    <div id="page-message" class="status-message" hidden></div>
+
+    <section class="card">
+        <div class="toolbar">
+            <div class="form-field">
+                <label for="status-filter">Status</label>
+                <select id="status-filter">
+                    <option value="pending">Pending review</option>
+                    <option value="verified">Verified</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="unverified">Not requested</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="keyword">Search</label>
+                <input id="keyword" type="search" placeholder="Company or industry">
+            </div>
+            <button type="button" id="search-button" class="secondary-button">Search</button>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Company</th><th>Owner</th><th>Location</th><th>Status</th><th>Requested</th><th></th></tr>
+                </thead>
+                <tbody id="company-rows"></tbody>
+            </table>
+        </div>
+        <p id="empty" class="empty-state" hidden>No companies match this filter.</p>
+        <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" id="prev" class="secondary-button small-button">Previous</button>
+            <span id="page-label" class="muted"></span>
+            <button type="button" id="next" class="secondary-button small-button">Next</button>
+        </div>
+    </section>
+
+</main>
+
+<div id="detail-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <h2 id="detail-title">Company</h2>
+        <div id="detail-body"></div>
+        <div id="decision-area" hidden>
+            <div class="form-field" style="margin-top:14px">
+                <label for="decision-reason">Reason (required when rejecting)</label>
+                <textarea id="decision-reason" maxlength="1000"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="approve-button" class="primary-button">Approve</button>
+                <button type="button" id="reject-button" class="danger-button">Reject</button>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="button" id="close-modal" class="secondary-button">Close</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
